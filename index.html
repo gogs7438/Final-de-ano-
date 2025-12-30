@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Carta Especial</title>
+
+<!-- FONTES -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #1a1a1a, #000);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  overflow: hidden;
+  transition: background 2s ease;
+}
+
+.hidden { display: none; }
+.screen { text-align: center; }
+
+/* ===== ENVELOPE ===== */
+.envelope-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.envelope-container {
+  position: relative;
+  width: 320px;
+  height: 210px;
+  cursor: pointer;
+  animation: breathe 3s ease-in-out infinite;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.envelope {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#f0f0f0, #ddd);
+  border-radius: 8px;
+}
+
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#e0e0e0, #ccc);
+  clip-path: polygon(0 0, 100% 0, 50% 55%);
+  transform-origin: top;
+  transition: transform 1.2s ease;
+}
+
+.open .flap {
+  transform: rotateX(180deg);
+}
+
+.fade-out {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+/* ===== CARTA ===== */
+.manuscript {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70%;
+  max-width: 650px;
+  height: 72vh;
+  background: linear-gradient(#fff8e7, #f3e6c8);
+  color: #2b2b2b;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+  padding: 60px 40px;
+  overflow-y: auto;
+  font-family: 'Dancing Script', cursive;
+  font-size: 26px;
+  line-height: 1.7;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 45px rgba(255, 200, 120, 0.4);
+}
+
+.manuscript h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 52px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.texto {
+  white-space: pre-wrap;
+}
+
+.cursor {
+  display: inline-block;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== ENVELOPE ===== -->
+<div id="envelopeScreen" class="screen">
+  <div class="envelope-wrapper">
+    <div id="envelopeBox" class="envelope-container" onclick="handleEnvelopeClick()">
+      <div class="envelope"></div>
+      <div class="flap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CARTA ===== -->
+<div id="manuscriptScreen" class="hidden">
+  <div class="manuscript">
+    <h2>Minha Carta</h2>
+    <div class="texto">
+      <span id="conteudo"></span><span class="cursor">|</span>
+    </div>
+  </div>
+</div>
+
+<script>
+let stage = 0;
+
+const textoCompleto = `
+Este é o nosso primeiro Ano Novo desde que começamos tudo ainda no ensino médio.
+
+A gente se afastou, infelizmente, e agora não conseguimos passar esse momento juntos.
+Eu sei que não é por falta de vontade, e sim pelas dificuldades, pela situação com a família,
+e por tudo o que ainda não está no nosso controle.
+
+Mesmo assim, quando o ano virar, você vai ser o meu primeiro pensamento.
+Porque, mesmo à distância, você continua sendo parte do que eu sou
+e de tudo o que eu desejo para o futuro.
+
+Não posso deixar de dizer o quanto este ano foi especial para mim.
+Tudo o que a gente viveu — desde os dias simples até os momentos difíceis —
+foi real, foi intenso e foi importante.
+Cada conversa, cada apoio, cada detalhe construiu algo bonito entre nós.
+
+A gente sabe que não dá pra prever o que vai acontecer.
+Os próximos anos talvez também não sejam fáceis,
+talvez a gente ainda não consiga passar essas datas juntos.
+Mas, mesmo assim, eu escolho continuar sentindo, cuidando
+e acreditando no que a gente tem.
+
+Espero que, com o tempo, a gente consiga se encontrar mais,
+se entender melhor e fortalecer ainda mais o nosso amor.
+E que, mesmo quando a distância existir,
+a gente nunca deixe de se sentir perto de verdade.
+
+Ass: Amor
+`;
+
+function handleEnvelopeClick() {
+  const env = envelopeBox;
+
+  if (stage === 0) {
+    env.classList.add("open");
+    stage = 1;
+  } else if (stage === 1) {
+    env.classList.add("fade-out");
+
+    document.body.style.background =
+      "radial-gradient(circle at center, #2a1a12, #000)";
+
+    setTimeout(() => {
+      envelopeScreen.classList.add("hidden");
+      manuscriptScreen.classList.remove("hidden");
+      digitar();
+    }, 1200);
+  }
+}
+
+let i = 0;
+const velocidade = 45;
+const conteudo = document.getElementById("conteudo");
+
+function digitar() {
+  if (i < textoCompleto.length) {
+    conteudo.textContent += textoCompleto.charAt(i);
+    conteudo.parentElement.scrollTop = conteudo.parentElement.scrollHeight;
+    i++;
+    setTimeout(digitar, velocidade);
+  }
+}
+</script>
+
+</body>
+</html>
